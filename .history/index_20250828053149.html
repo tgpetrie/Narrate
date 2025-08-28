@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BHABIT: Audio Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        safelist: [
+          // Color classes used in slides
+          'bg-purple-500', 'bg-orange-500', 'bg-pink-500', 'bg-blue-500', 'bg-green-500', 'bg-emerald-500', 'bg-teal-500', 'bg-cyan-500',
+          'text-purple-400', 'text-orange-400', 'text-pink-400', 'text-blue-400', 'text-green-400', 'text-emerald-400', 'text-teal-400', 'text-cyan-400',
+          'border-purple-500', 'border-orange-500', 'border-pink-500', 'border-blue-500', 'border-green-500', 'border-emerald-500', 'border-teal-500', 'border-cyan-500',
+          'from-purple-900', 'from-orange-900', 'from-pink-900', 'from-blue-900', 'from-green-900', 'from-emerald-900', 'from-teal-900', 'from-cyan-900',
+          'to-purple-800', 'to-orange-800', 'to-pink-800', 'to-blue-800', 'to-green-800', 'to-emerald-800', 'to-teal-800', 'to-cyan-800',
+          'shadow-purple-900', 'shadow-orange-900', 'shadow-pink-900', 'shadow-blue-900', 'shadow-green-900', 'shadow-emerald-900', 'shadow-teal-900', 'shadow-cyan-900',
+          // Animation delay classes
+          'animation-delay-100', 'animation-delay-200', 'animation-delay-300', 'animation-delay-500', 'animation-delay-700', 'animation-delay-1000', 'animation-delay-1500', 'animation-delay-2000',
+          // Other classes
+          'animate-fade-in', 'animate-fade-in-up', 'animate-ping'
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prosto+One&family=Raleway:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Raleway', sans-serif;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Prosto One', sans-serif;
+      }
+      .gradient-text {
+        background: linear-gradient(90deg, #8B00FF, #FF5E00, #FF3B9F);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-fill-color: transparent;
+      }
+      .gradient-border {
+        border-image-slice: 1;
+        border-image-source: linear-gradient(to right, #8B00FF, #FF5E00, #FF3B9F);
+      }
+      .neon-glow-purple {
+        filter: drop-shadow(0 0 8px #8B00FF);
+      }
+      .neon-glow-orange {
+        filter: drop-shadow(0 0 8px #FF5E00);
+      }
+      .neon-glow-pink {
+        filter: drop-shadow(0 0 8px #FF3B9F);
+      }
+      .neon-glow-white {
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.7));
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.8s ease-out forwards;
+      }
+      .animate-fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+      .animation-delay-100 { animation-delay: 0.1s; }
+      .animation-delay-200 { animation-delay: 0.2s; }
+      .animation-delay-300 { animation-delay: 0.3s; }
+      .animation-delay-500 { animation-delay: 0.5s; }
+      .animation-delay-700 { animation-delay: 0.7s; }
+      .animation-delay-1000 { animation-delay: 1.0s; }
+      .animation-delay-1500 { animation-delay: 1.5s; }
+      .animation-delay-2000 { animation-delay: 2.0s; }
+      
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      
+      @keyframes fadeInUp {
+        from { 
+          opacity: 0; 
+          transform: translateY(30px); 
+        }
+        to { 
+          opacity: 1; 
+          transform: translateY(0); 
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-[#0B0B0D]">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
