@@ -7,39 +7,36 @@ const PhaseCard: React.FC<{
   goals: string[];
   metrics: { label: string; value: string }[];
   color: string;
-  position: string;
   delay: number;
-}> = ({ phase, duration, goals, metrics, color, position, delay }) => (
-  <div className={`absolute ${position} w-72 animation-delay-${delay}`}>
-    <div className={`relative p-6 rounded-2xl bg-gradient-to-br from-${color}-900/40 to-${color}-800/20 backdrop-blur-sm border border-${color}-500/30 shadow-xl hover:border-${color}-400/50 transition-all duration-300 hover:scale-105 group`}>
-      <div className="text-center mb-4">
-        <h3 className={`text-xl font-bold text-${color}-400 mb-1`}>{phase}</h3>
-        <div className="text-sm text-gray-300">{duration}</div>
-      </div>
+}> = ({ phase, duration, goals, metrics, color, delay }) => (
+  <div className={`p-6 rounded-2xl bg-slate-800/60 backdrop-blur-sm border border-${color}-500/30 shadow-xl hover:border-${color}-400/50 transition-all duration-300 hover:scale-105 group animation-delay-${delay}`}>
+    <div className="text-center mb-4">
+      <h3 className={`text-xl font-bold text-${color}-400 mb-1`}>{phase}</h3>
+      <div className="text-sm text-gray-300">{duration}</div>
+    </div>
 
-      <div className="mb-4">
-        <div className="text-sm text-gray-400 mb-2">Goals:</div>
-        <div className="space-y-1">
-          {goals.map((goal, index) => (
-            <div key={goal} className="flex items-center gap-2">
-              <span className={`text-xs text-${color}-400`}>•</span>
-              <span className="text-xs text-gray-300">{goal}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3">
-        {metrics.map((metric, index) => (
-          <div key={metric.label} className="text-center">
-            <div className={`text-lg font-bold text-${color}-400`}>{metric.value}</div>
-            <div className="text-xs text-gray-300">{metric.label}</div>
+    <div className="mb-4">
+      <div className="text-sm text-gray-400 mb-2">Goals:</div>
+      <div className="space-y-1">
+        {goals.map((goal, index) => (
+          <div key={goal} className="flex items-center gap-2">
+            <span className={`text-xs text-${color}-400`}>•</span>
+            <span className="text-xs text-gray-300">{goal}</span>
           </div>
         ))}
       </div>
-
-      <div className={`absolute inset-0 bg-gradient-to-r from-${color}-500/5 to-${color}-400/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
     </div>
+
+    <div className="grid grid-cols-2 gap-3">
+      {metrics.map((metric, index) => (
+        <div key={metric.label} className="text-center">
+          <div className={`text-lg font-bold text-${color}-400`}>{metric.value}</div>
+          <div className="text-xs text-gray-300">{metric.label}</div>
+        </div>
+      ))}
+    </div>
+
+    <div className={`absolute inset-0 bg-${color}-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}></div>
   </div>
 );
 
@@ -85,57 +82,55 @@ export const Slide11Visual: React.FC = () => {
         </div>
 
         {/* Implementation Phases */}
-        <PhaseCard
-          phase="Pilot Phase"
-          duration="Months 1-3"
-          goals={["Establish partnerships", "Onboard initial merchants", "Test payment flows"]}
-          metrics={[
-            { label: "Merchants", value: "500" },
-            { label: "Users", value: "5K" }
-          ]}
-          color="orange"
-          position="top-8 left-8 md:top-16 md:left-16"
-          delay={300}
-        />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+          <PhaseCard
+            phase="Pilot Phase"
+            duration="Months 1-3"
+            goals={["Establish partnerships", "Onboard initial merchants", "Test payment flows"]}
+            metrics={[
+              { label: "Merchants", value: "500" },
+              { label: "Users", value: "5K" }
+            ]}
+            color="orange"
+            delay={300}
+          />
 
-        <PhaseCard
-          phase="Growth Phase"
-          duration="Months 4-6"
-          goals={["Expand merchant network", "Optimize user experience", "Scale operations"]}
-          metrics={[
-            { label: "Merchants", value: "1K" },
-            { label: "Users", value: "15K" }
-          ]}
-          color="purple"
-          position="top-8 right-8 md:top-16 md:right-16"
-          delay={500}
-        />
+          <PhaseCard
+            phase="Growth Phase"
+            duration="Months 4-6"
+            goals={["Expand merchant network", "Optimize user experience", "Scale operations"]}
+            metrics={[
+              { label: "Merchants", value: "1K" },
+              { label: "Users", value: "15K" }
+            ]}
+            color="purple"
+            delay={500}
+          />
 
-        <PhaseCard
-          phase="Scale Phase"
-          duration="Months 7-12"
-          goals={["Full market penetration", "Regional expansion prep", "Product optimization"]}
-          metrics={[
-            { label: "Merchants", value: "2K" },
-            { label: "Users", value: "20K" }
-          ]}
-          color="pink"
-          position="bottom-8 left-8 md:bottom-16 md:left-16"
-          delay={700}
-        />
+          <PhaseCard
+            phase="Scale Phase"
+            duration="Months 7-12"
+            goals={["Full market penetration", "Regional expansion prep", "Product optimization"]}
+            metrics={[
+              { label: "Merchants", value: "2K" },
+              { label: "Users", value: "20K" }
+            ]}
+            color="pink"
+            delay={700}
+          />
 
-        <PhaseCard
-          phase="Optimization"
-          duration="Month 12+"
-          goals={["Data-driven improvements", "New feature development", "Market expansion"]}
-          metrics={[
-            { label: "Retention", value: "85%" },
-            { label: "Satisfaction", value: "4.8/5" }
-          ]}
-          color="cyan"
-          position="bottom-8 right-8 md:bottom-16 md:right-16"
-          delay={900}
-        />
+          <PhaseCard
+            phase="Optimization"
+            duration="Month 12+"
+            goals={["Data-driven improvements", "New feature development", "Market expansion"]}
+            metrics={[
+              { label: "Retention", value: "85%" },
+              { label: "Satisfaction", value: "4.8/5" }
+            ]}
+            color="cyan"
+            delay={900}
+          />
+        </div>
 
         {/* City Districts */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">

@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 const ValueProp: React.FC<{
@@ -7,31 +6,28 @@ const ValueProp: React.FC<{
   description: string;
   impact: string;
   color: string;
-  position: string;
   delay: number;
-}> = ({ icon, title, description, impact, color, position, delay }) => (
-  <div className={`absolute ${position} w-64 animation-delay-${delay}`}>
-    <div className={`relative p-4 rounded-2xl bg-gradient-to-br from-${color}-900/40 to-${color}-800/20 backdrop-blur-sm border border-${color}-500/30 shadow-xl hover:border-${color}-400/50 transition-all duration-300 hover:scale-105 group`}>
-      <div className="text-center mb-3">
-        <div className={`text-3xl mb-2 p-2 rounded-lg bg-${color}-500/20 text-${color}-400 group-hover:bg-${color}-500/30 transition-colors inline-block`}>
-          {icon}
-        </div>
-        <h4 className="font-bold text-white text-sm">{title}</h4>
+}> = ({ icon, title, description, impact, color, delay }) => (
+  <div className={`p-4 rounded-2xl bg-slate-800/60 backdrop-blur-sm border border-${color}-500/30 shadow-xl hover:border-${color}-400/50 transition-all duration-300 hover:scale-105 group animation-delay-${delay}`}>
+    <div className="text-center mb-3">
+      <div className={`text-3xl mb-2 p-2 rounded-lg bg-${color}-500/20 text-${color}-400 group-hover:bg-${color}-500/30 transition-colors inline-block`}>
+        {icon}
       </div>
-
-      <p className="text-xs text-gray-300 leading-tight mb-3 text-center">{description}</p>
-
-      <div className={`text-center p-2 rounded-lg bg-${color}-500/10 border border-${color}-500/20`}>
-        <div className="text-sm font-bold text-white">{impact}</div>
-      </div>
-
-      <div className={`absolute inset-0 bg-gradient-to-r from-${color}-500/5 to-${color}-400/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
+      <h4 className="font-bold text-white text-sm">{title}</h4>
     </div>
+
+    <p className="text-xs text-gray-300 leading-tight mb-3 text-center">{description}</p>
+
+    <div className={`text-center p-2 rounded-lg bg-${color}-500/10 border border-${color}-500/20`}>
+      <div className="text-sm font-bold text-white">{impact}</div>
+    </div>
+
+    <div className={`absolute inset-0 bg-${color}-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}></div>
   </div>
 );
 
 const ImpactMetric: React.FC<{ value: string; label: string; color: string; delay: number }> = ({ value, label, color, delay }) => (
-  <div className={`p-3 rounded-lg bg-gradient-to-br from-${color}-900/30 to-${color}-800/20 border border-${color}-500/30 text-center animation-delay-${delay}`}>
+  <div className={`p-3 rounded-lg bg-slate-800/60 border border-${color}-500/30 text-center animation-delay-${delay}`}>
     <div className={`text-xl font-bold text-${color}-400 mb-1`}>{value}</div>
     <div className="text-xs text-gray-300">{label}</div>
   </div>
@@ -68,55 +64,52 @@ export const Slide12Visual: React.FC = () => {
         </div>
 
         {/* Value Propositions */}
-        <ValueProp
-          icon="⚡"
-          title="Instant Payments"
-          description="Guaranteed, immediate transactions with complete transparency"
-          impact="50-80% cost reduction"
-          color="purple"
-          position="top-8 left-8 md:top-16 md:left-16"
-          delay={300}
-        />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+          <ValueProp
+            icon="⚡"
+            title="Instant Payments"
+            description="Guaranteed, immediate transactions with complete transparency"
+            impact="50-80% cost reduction"
+            color="purple"
+            delay={300}
+          />
 
-        <ValueProp
-          icon="💰"
-          title="Fair Capital Access"
-          description="Credit based on real business metrics, not abstract scores"
-          impact="15-20% APR"
-          color="pink"
-          position="top-8 right-8 md:top-16 md:right-16"
-          delay={500}
-        />
+          <ValueProp
+            icon="💰"
+            title="Fair Capital Access"
+            description="Credit based on real business metrics, not abstract scores"
+            impact="15-20% APR"
+            color="pink"
+            delay={500}
+          />
 
-        <ValueProp
-          icon="📈"
-          title="Growth Oriented"
-          description="Designed for business expansion and financial stability"
-          impact="85% retention rate"
-          color="orange"
-          position="bottom-8 left-8 md:bottom-16 md:left-16"
-          delay={700}
-        />
+          <ValueProp
+            icon="📈"
+            title="Growth Oriented"
+            description="Designed for business expansion and financial stability"
+            impact="85% retention rate"
+            color="orange"
+            delay={700}
+          />
 
-        <ValueProp
-          icon="🤝"
-          title="Cultural Respect"
-          description="Technology that serves culture, not the other way around"
-          impact="Trusted by communities"
-          color="cyan"
-          position="bottom-8 right-8 md:bottom-16 md:right-16"
-          delay={900}
-        />
+          <ValueProp
+            icon="🤝"
+            title="Cultural Respect"
+            description="Technology that serves culture, not the other way around"
+            impact="Trusted by communities"
+            color="cyan"
+            delay={900}
+          />
 
-        <ValueProp
-          icon="�️"
-          title="Safer & Cheaper"
-          description="Advanced security with transparent, competitive fees"
-          impact="95% fraud reduction"
-          color="green"
-          position="top-1/2 left-4 md:left-8"
-          delay={1100}
-        />
+          <ValueProp
+            icon="🛡️"
+            title="Safer & Cheaper"
+            description="Advanced security with transparent, competitive fees"
+            impact="95% fraud reduction"
+            color="green"
+            delay={1100}
+          />
+        </div>
 
         {/* Key Impact Metrics */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
@@ -139,7 +132,7 @@ export const Slide12Visual: React.FC = () => {
           </div>
           <div className="hidden md:block text-purple-400">→</div>
           <div className="flex items-center gap-2 text-gray-300">
-            <span className="text-2xl">�</span>
+            <span className="text-2xl">🌍</span>
             <span className="text-sm">Inclusion</span>
           </div>
         </div>

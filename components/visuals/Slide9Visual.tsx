@@ -7,56 +7,49 @@ const CulturalBridge: React.FC<{
   digital: string;
   benefits: string[];
   color: string;
-  position: string;
   delay: number;
-}> = ({ title, traditional, digital, benefits, color, position, delay }) => (
-  <div className={`absolute ${position} w-64 animation-delay-${delay}`}>
-    <div className={`relative p-4 rounded-2xl bg-gradient-to-br from-${color}-900/40 to-${color}-800/20 backdrop-blur-sm border border-${color}-500/30 shadow-xl hover:border-${color}-400/50 transition-all duration-300 hover:scale-105 group`}>
-      <h4 className="font-bold text-white text-sm mb-3 text-center">{title}</h4>
+}> = ({ title, traditional, digital, benefits, color, delay }) => (
+  <div className={`p-4 rounded-2xl bg-slate-800/60 backdrop-blur-sm border border-${color}-500/30 shadow-xl hover:border-${color}-400/50 transition-all duration-300 hover:scale-105 group animation-delay-${delay}`}>
+    <h4 className="font-bold text-white text-sm mb-3 text-center">{title}</h4>
 
-      <div className="space-y-3">
-        <div className="text-center">
-          <div className="text-xs text-gray-400 mb-1">Traditional</div>
-          <div className={`text-sm font-medium text-${color}-300`}>{traditional}</div>
-        </div>
-
-        <div className="flex items-center justify-center">
-          <div className={`w-8 h-0.5 bg-${color}-500`}></div>
-          <div className={`w-2 h-2 bg-${color}-500 rounded-full mx-2`}></div>
-          <div className={`w-8 h-0.5 bg-${color}-500`}></div>
-        </div>
-
-        <div className="text-center">
-          <div className="text-xs text-gray-400 mb-1">Digital</div>
-          <div className={`text-sm font-medium text-${color}-400`}>{digital}</div>
-        </div>
+    <div className="space-y-3">
+      <div className="text-center">
+        <div className="text-xs text-gray-400 mb-1">Traditional</div>
+        <div className={`text-sm font-medium text-${color}-300`}>{traditional}</div>
       </div>
 
-      <div className="mt-3 pt-3 border-t border-gray-700/50">
-        <div className="text-xs text-gray-400 mb-2">Benefits:</div>
-        <div className="space-y-1">
-          {benefits.map((benefit, index) => (
-            <div key={benefit} className="flex items-center gap-2">
-              <span className={`text-xs text-${color}-400`}>•</span>
-              <span className="text-xs text-gray-300">{benefit}</span>
-            </div>
-          ))}
-        </div>
+      <div className="flex items-center justify-center">
+        <div className={`w-8 h-0.5 bg-${color}-500`}></div>
+        <div className={`w-2 h-2 bg-${color}-500 rounded-full mx-2`}></div>
+        <div className={`w-8 h-0.5 bg-${color}-500`}></div>
       </div>
 
-      <div className={`absolute inset-0 bg-gradient-to-r from-${color}-500/5 to-${color}-400/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
+      <div className="text-center">
+        <div className="text-xs text-gray-400 mb-1">Digital</div>
+        <div className={`text-sm font-medium text-${color}-400`}>{digital}</div>
+      </div>
     </div>
+
+    <div className="mt-3 pt-3 border-t border-gray-700/50">
+      <div className="text-xs text-gray-400 mb-2">Benefits:</div>
+      <div className="space-y-1">
+        {benefits.map((benefit, index) => (
+          <div key={benefit} className="flex items-center gap-2">
+            <span className={`text-xs text-${color}-400`}>•</span>
+            <span className="text-xs text-gray-300">{benefit}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div className={`absolute inset-0 bg-${color}-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}></div>
   </div>
 );
 
 const CommunityNode: React.FC<{ emoji: string; label: string; x: number; y: number; delay: number }> = ({ emoji, label, x, y, delay }) => (
   <div
     className={`absolute w-12 h-12 rounded-full bg-purple-500/20 border border-purple-500/50 flex flex-col items-center justify-center text-lg animation-delay-${delay} hover:scale-110 transition-transform`}
-    style={{
-      left: `${x}%`,
-      top: `${y}%`,
-      transform: 'translate(-50%, -50%)'
-    }} // eslint-disable-line react/style-prop-object
+    style={{ left: `${x}%`, top: `${y}%`, transform: 'translate(-50%, -50%)' }}
   >
     <div>{emoji}</div>
     <div className="text-xs text-gray-300 mt-1">{label}</div>
@@ -93,45 +86,43 @@ export const Slide9Visual: React.FC = () => {
         </div>
 
         {/* Cultural Bridges */}
-        <CulturalBridge
-          title="Tandas"
-          traditional="Rotating Savings"
-          digital="Digital Pool"
-          benefits={["Automated reminders", "Transparent tracking", "Larger participation"]}
-          color="purple"
-          position="top-8 left-8 md:top-16 md:left-16"
-          delay={300}
-        />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+          <CulturalBridge
+            title="Tandas"
+            traditional="Rotating Savings"
+            digital="Digital Pool"
+            benefits={["Automated reminders", "Transparent tracking", "Larger participation"]}
+            color="purple"
+            delay={300}
+          />
 
-        <CulturalBridge
-          title="Local Networks"
-          traditional="Word-of-mouth"
-          digital="Trusted referrals"
-          benefits={["Verified reviews", "Community ratings", "Trusted connections"]}
-          color="pink"
-          position="top-8 right-8 md:top-16 md:right-16"
-          delay={500}
-        />
+          <CulturalBridge
+            title="Local Networks"
+            traditional="Word-of-mouth"
+            digital="Trusted referrals"
+            benefits={["Verified reviews", "Community ratings", "Trusted connections"]}
+            color="pink"
+            delay={500}
+          />
 
-        <CulturalBridge
-          title="Payment Circles"
-          traditional="Cash collections"
-          digital="Instant transfers"
-          benefits={["Real-time updates", "Secure transactions", "Broader reach"]}
-          color="orange"
-          position="bottom-8 left-8 md:bottom-16 md:left-16"
-          delay={700}
-        />
+          <CulturalBridge
+            title="Payment Circles"
+            traditional="Cash collections"
+            digital="Instant transfers"
+            benefits={["Real-time updates", "Secure transactions", "Broader reach"]}
+            color="orange"
+            delay={700}
+          />
 
-        <CulturalBridge
-          title="Business Groups"
-          traditional="Manual coordination"
-          digital="Smart coordination"
-          benefits={["Automated scheduling", "Digital agreements", "Performance tracking"]}
-          color="cyan"
-          position="bottom-8 right-8 md:bottom-16 md:right-16"
-          delay={900}
-        />
+          <CulturalBridge
+            title="Business Groups"
+            traditional="Manual coordination"
+            digital="Smart coordination"
+            benefits={["Automated scheduling", "Digital agreements", "Performance tracking"]}
+            color="cyan"
+            delay={900}
+          />
+        </div>
 
         {/* Community Nodes */}
         <CommunityNode emoji="👨‍👩‍👧‍👦" label="Families" x={25} y={35} delay={1100} />

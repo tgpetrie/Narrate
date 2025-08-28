@@ -6,22 +6,19 @@ const SupportFeature: React.FC<{
   title: string;
   description: string;
   color: string;
-  position: string;
   delay: number;
-}> = ({ icon, title, description, color, position, delay }) => (
-  <div className={`absolute ${position} w-56 animation-delay-${delay}`}>
-    <div className={`relative p-4 rounded-xl bg-slate-800/60 backdrop-blur-sm border border-${color}-500/30 shadow-lg hover:border-${color}-400/50 transition-all duration-300 hover:scale-105 group`}>
-      <div className="flex items-start gap-3">
-        <div className={`text-2xl p-2 rounded-lg bg-${color}-500/20 text-${color}-400 group-hover:bg-${color}-500/30 transition-colors`}>
-          {icon}
-        </div>
-        <div className="flex-1">
-          <h4 className="font-bold text-white text-sm mb-1">{title}</h4>
-          <p className="text-xs text-gray-300 leading-tight">{description}</p>
-        </div>
+}> = ({ icon, title, description, color, delay }) => (
+  <div className={`p-4 rounded-xl bg-slate-800/60 backdrop-blur-sm border border-${color}-500/30 shadow-lg hover:border-${color}-400/50 transition-all duration-300 hover:scale-105 group animation-delay-${delay}`}>
+    <div className="flex items-start gap-3">
+      <div className={`text-2xl p-2 rounded-lg bg-${color}-500/20 text-${color}-400 group-hover:bg-${color}-500/30 transition-colors flex-shrink-0`}>
+        {icon}
       </div>
-      <div className={`absolute inset-0 bg-${color}-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
+      <div className="flex-1 min-w-0">
+        <h4 className="font-bold text-white text-sm mb-1">{title}</h4>
+        <p className="text-xs text-gray-300 leading-tight">{description}</p>
+      </div>
     </div>
+    <div className={`absolute inset-0 bg-${color}-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}></div>
   </div>
 );
 
@@ -100,44 +97,42 @@ export const Slide8Visual: React.FC = () => {
         </div>
 
         {/* Support Features */}
-        <SupportFeature
-          icon="🧾"
-          title="Professional Receipts"
-          description="Generate detailed receipts and daily summaries automatically"
-          color="pink"
-          position="top-4 left-4 md:top-8 md:left-8"
-          delay={300}
-        />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+          <SupportFeature
+            icon="🧾"
+            title="Professional Receipts"
+            description="Generate detailed receipts and daily summaries automatically"
+            color="pink"
+            delay={300}
+          />
 
-        <SupportFeature
-          icon="📶"
-          title="Offline Tolerant"
-          description="Works reliably even with poor network connections"
-          color="orange"
-          position="top-4 right-4 md:top-8 md:right-8"
-          delay={500}
-        />
+          <SupportFeature
+            icon="📶"
+            title="Offline Tolerant"
+            description="Works reliably even with poor network connections"
+            color="orange"
+            delay={500}
+          />
 
-        <SupportFeature
-          icon="💬"
-          title="Localized Support"
-          description="Help available in Mexican Spanish through preferred channels"
-          color="purple"
-          position="bottom-4 left-4 md:bottom-8 md:left-8"
-          delay={700}
-        />
+          <SupportFeature
+            icon="💬"
+            title="Localized Support"
+            description="Help available in Mexican Spanish through preferred channels"
+            color="purple"
+            delay={700}
+          />
 
-        <SupportFeature
-          icon="🎯"
-          title="Cash-Out Options"
-          description="Flexible withdrawal at thousands of retail locations"
-          color="cyan"
-          position="bottom-4 right-4 md:bottom-8 md:right-8"
-          delay={900}
-        />
+          <SupportFeature
+            icon="🎯"
+            title="Cash-Out Options"
+            description="Flexible withdrawal at thousands of retail locations"
+            color="cyan"
+            delay={900}
+          />
+        </div>
 
         {/* Device Compatibility */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <DeviceCard
             type="Mobile App"
             features={["QR Payments", "Real-time sync", "Low-data mode"]}

@@ -6,22 +6,19 @@ const SecurityLayer: React.FC<{
   description: string;
   icon: string;
   color: string;
-  position: string;
   delay: number;
-}> = ({ title, description, icon, color, position, delay }) => (
-  <div className={`absolute ${position} w-56 animation-delay-${delay}`}>
-    <div className={`relative p-4 rounded-xl bg-gradient-to-br from-${color}-900/40 to-${color}-800/20 backdrop-blur-sm border border-${color}-500/30 shadow-lg hover:border-${color}-400/50 transition-all duration-300 hover:scale-105 group`}>
-      <div className="flex items-start gap-3">
-        <div className={`text-2xl p-2 rounded-lg bg-${color}-500/20 text-${color}-400 group-hover:bg-${color}-500/30 transition-colors`}>
-          {icon}
-        </div>
-        <div className="flex-1">
-          <h4 className="font-bold text-white text-sm mb-1">{title}</h4>
-          <p className="text-xs text-gray-300 leading-tight">{description}</p>
-        </div>
+}> = ({ title, description, icon, color, delay }) => (
+  <div className={`p-4 rounded-xl bg-slate-800/60 backdrop-blur-sm border border-${color}-500/30 shadow-lg hover:border-${color}-400/50 transition-all duration-300 hover:scale-105 group animation-delay-${delay}`}>
+    <div className="flex items-start gap-3">
+      <div className={`text-2xl p-2 rounded-lg bg-${color}-500/20 text-${color}-400 group-hover:bg-${color}-500/30 transition-colors`}>
+        {icon}
       </div>
-      <div className={`absolute inset-0 bg-gradient-to-r from-${color}-500/5 to-${color}-400/5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
+      <div className="flex-1">
+        <h4 className="font-bold text-white text-sm mb-1">{title}</h4>
+        <p className="text-xs text-gray-300 leading-tight">{description}</p>
+      </div>
     </div>
+    <div className={`absolute inset-0 bg-${color}-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}></div>
   </div>
 );
 
@@ -63,43 +60,39 @@ export const Slide10Visual: React.FC = () => {
         </div>
 
         {/* Security Layers */}
-        <SecurityLayer
-          title="Regulatory Compliance"
-          description="Aligned with Mexico's IFPE framework for fintech authorization"
-          icon="📋"
-          color="green"
-          position="top-8 left-8 md:top-16 md:left-16"
-          delay={300}
-        />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+          <SecurityLayer
+            title="Regulatory Compliance"
+            description="Aligned with Mexico's IFPE framework for fintech authorization"
+            icon="📋"
+            color="green"
+            delay={300}
+          />
 
-        <SecurityLayer
-          title="Identity Verification"
-          description="Tiered KYC/KYB processes with robust AML screening"
-          icon="🆔"
-          color="blue"
-          position="top-8 right-8 md:top-16 md:right-16"
-          delay={500}
-        />
+          <SecurityLayer
+            title="Identity Verification"
+            description="Tiered KYC/KYB processes with robust AML screening"
+            icon="🆔"
+            color="blue"
+            delay={500}
+          />
 
-        <SecurityLayer
-          title="Fraud Prevention"
-          description="Flexa collateral model eliminates chargebacks completely"
-          icon="🛡️"
-          color="purple"
-          position="bottom-8 left-8 md:bottom-16 md:left-16"
-          delay={700}
-        />
+          <SecurityLayer
+            title="Fraud Prevention"
+            description="Flexa collateral model eliminates chargebacks completely"
+            icon="🛡️"
+            color="purple"
+            delay={700}
+          />
 
-        <SecurityLayer
-          title="Data Protection"
-          description="Full compliance with data retention and privacy laws"
-          icon="🔐"
-          color="cyan"
-          position="bottom-8 right-8 md:bottom-16 md:right-16"
-          delay={900}
-        />
-
-        {/* Compliance Metrics */}
+          <SecurityLayer
+            title="Data Protection"
+            description="Full compliance with data retention and privacy laws"
+            icon="🔐"
+            color="cyan"
+            delay={900}
+          />
+        </div>        {/* Compliance Metrics */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
           <ComplianceMetric label="Security Layers" value="4+" color="green" delay={1100} />
           <ComplianceMetric label="Compliance Rate" value="100%" color="blue" delay={1200} />
